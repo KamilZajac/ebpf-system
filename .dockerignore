@@ -1,0 +1,4 @@
+# The build image only installs the Go modules. Sources are mounted by build.sh.
+*
+!go.mod
+!go.sum

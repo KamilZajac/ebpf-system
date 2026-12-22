@@ -1,0 +1,7 @@
+build/
+runs/
+current-run
+bpf/vmlinux.h
+deployment/wazuh-docker/
+__pycache__/
+.DS_Store
