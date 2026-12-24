@@ -276,3 +276,88 @@ int BPF_PROG(file_open, struct file *file)
         e->quality &= ~NO_OBJECT;
     return 0;
 }
+
+enum { IPV4 = 2, IPV6 = 10 };
+
+// sin_port i sin6_port leżą w tym samym miejscu, więc rodzinę i port można czytać przez v4.
+union address {
+    struct sockaddr_in v4;
+    struct sockaddr_in6 v6;
+};
+
+static __always_inline long read_bytes(void *dst, __u32 size, const void *src, bool from_user)
+{
+    if (from_user)
+        return bpf_probe_read_user(dst, size, src);
+    return bpf_probe_read_kernel(dst, size, src);
+}
+
+// Dla rodzin innych niż IPv4 i IPv6 wystarcza sama rodzina, bo reguły ich nie oceniają.
+static __always_inline bool read_address(union address *a, const void *src, int len, bool from_user)
+{
+    int family_size = sizeof(a->v4.sin_family);
+    if (len < family_size || read_bytes(a, family_size, src, from_user))
+        return false;
+    if (a->v4.sin_family == IPV4)
+        return len >= sizeof(a->v4) && !read_bytes(a, sizeof(a->v4), src, from_user);
+    if (a->v4.sin_family == IPV6)
+        return len >= sizeof(a->v6) && !read_bytes(a, sizeof(a->v6), src, from_user);
+    return true;
+}
+
+static __always_inline void store_address(union address *a, __u32 *family, __u32 *port, __u8 *bytes)
+{
+    *family = a->v4.sin_family;
+    if (*family == IPV4)
+        __builtin_memcpy(bytes, &a->v4.sin_addr, 4);
+    else if (*family == IPV6)
+        __builtin_memcpy(bytes, &a->v6.sin6_addr, 16);
+    else
+        return;
+    *port = __builtin_bswap16(a->v4.sin_port);
+}
+
+SEC("tracepoint/syscalls/sys_enter_connect")
+int enter_connect(struct trace_event_raw_sys_enter *ctx)
+{
+    struct event *e = new_event(CONNECT, (void *)bpf_get_current_task_btf());
+    if (!e)
+        return 0;
+    e->syscall = ctx->id;
+    e->quality = NO_SOCKET; // usuwa je dopiero sonda socket_connect
+    union address a = {};
+    if (read_address(&a, (void *)ctx->args[1], ctx->args[2], true)) {
+        store_address(&a, &e->requested_family, &e->requested_port, e->requested_address);
+    } else {
+        e->quality |= READ_ERROR;
+        count(READ_FAILED);
+    }
+    save_pending(e);
+    return 0;
+}
+
+SEC("tracepoint/syscalls/sys_exit_connect")
+int exit_connect(struct trace_event_raw_sys_exit *ctx)
+{
+    return finish(ctx);
+}
+
+// Reguły korzystają z adresu odczytanego tutaj. To kopia jądra, której aplikacja już nie zmieni.
+SEC("fentry/security_socket_connect")
+int BPF_PROG(socket_connect, struct socket *sock, struct sockaddr *addr, int len)
+{
+    struct pending_key key = thread_key();
+    struct event *e = bpf_map_lookup_elem(&pending, &key);
+    if (!e || e->type != CONNECT)
+        return 0;
+    e->socket_type = BPF_CORE_READ(sock, type);
+    e->protocol = BPF_CORE_READ(sock, sk, sk_protocol);
+    union address a = {};
+    if (read_address(&a, addr, len, false)) {
+        store_address(&a, &e->family, &e->port, e->address);
+        e->quality &= ~NO_SOCKET;
+    } else {
+        count(READ_FAILED);
+    }
+    return 0;
+}
