@@ -30,11 +30,13 @@ type Alert struct {
 // Dzięki temu zapisany przebieg można przeanalizować ponownie z tym samym wynikiem.
 type Engine struct {
 	policy      Policy
-	variant     string // V1 tylko śledzi procesy, V2 stosuje reguły R1-R3
+	variant     string // V1 tylko śledzi procesy, V2 stosuje R1-R3, V3 i V4 dodają R4
 	epoch       string
+	loss        uint64
 	watermark   uint64 // czas, do którego zdarzenia uznajemy za przetworzone
 	processes   map[processKey]*process
 	threadCount int
+	episodes    map[string]*episode
 	seen        map[string]uint64
 	overflows   uint64
 }
@@ -44,19 +46,21 @@ func newEngine(p Policy, variant string) *Engine {
 		policy:    p,
 		variant:   variant,
 		processes: map[processKey]*process{},
+		episodes:  map[string]*episode{},
 		seen:      map[string]uint64{},
 	}
 }
 
 func (r *Engine) reset() {
 	clear(r.processes)
+	clear(r.episodes)
 	clear(r.seen)
 	r.threadCount = 0
 }
 
 func (r *Engine) full() bool {
 	limit := r.policy.Limit
-	return len(r.seen) >= limit || len(r.processes) >= limit || r.threadCount >= limit
+	return len(r.seen) >= limit || len(r.processes) >= limit || len(r.episodes) >= limit || r.threadCount >= limit
 }
 
 // advance przesuwa granicę czasu i usuwa wpisy starsze niż okno korelacji.
@@ -72,6 +76,11 @@ func (r *Engine) advance(now uint64) {
 			delete(r.processes, key)
 		}
 	}
+	for id, ep := range r.episodes {
+		if ep.start < cutoff {
+			delete(r.episodes, id)
+		}
+	}
 	for id, time := range r.seen {
 		if time < cutoff {
 			delete(r.seen, id)
@@ -83,7 +92,13 @@ func (r *Engine) observe(e *Event) []Alert {
 	if e.Epoch != r.epoch {
 		r.reset()
 		r.epoch = e.Epoch
+		r.loss = e.Loss
 		r.watermark = 0
+	}
+	// Po utracie rekordów nie wiadomo, czego brakuje, więc rozpoczęte epizody przepadają.
+	if e.Loss != r.loss {
+		clear(r.episodes)
+		r.loss = e.Loss
 	}
 	if _, duplicate := r.seen[e.ID]; duplicate {
 		return nil
@@ -110,8 +125,9 @@ func (r *Engine) observe(e *Event) []Alert {
 		return nil
 	}
 	// Spóźnione zdarzenie nie może już zmienić historii procesu.
+	var p *process
 	if e.Quality&late == 0 {
-		r.trackProcess(e)
+		p = r.trackProcess(e)
 	}
 	if r.variant == "V1" {
 		return nil
@@ -121,7 +137,11 @@ func (r *Engine) observe(e *Event) []Alert {
 	if rule == "" {
 		return nil
 	}
-	return []Alert{newAlert(e, rule, basis)}
+	alerts := []Alert{newAlert(e, rule, basis)}
+	if r.variant == "V2" || e.Quality&(late|noContext) != 0 {
+		return alerts
+	}
+	return append(alerts, r.correlate(e, p, rule, basis)...)
 }
 
 // match sprawdza reguły R1-R3. Każdy rodzaj zdarzenia podlega najwyżej jednej z nich.

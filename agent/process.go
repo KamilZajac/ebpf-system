@@ -8,6 +8,7 @@ type processKey struct {
 
 type process struct {
 	container  string
+	episode    string // epizod R4, do którego należy proces
 	generation uint64 // liczba wykonanych exec
 	threads    map[uint32]bool
 	ended      uint64
@@ -23,6 +24,14 @@ func (r *Engine) trackProcess(e *Event) *process {
 	if p == nil || p.container != e.Context.Container {
 		p = &process{container: e.Context.Container, threads: map[uint32]bool{}}
 		r.processes[key] = p
+	}
+
+	// Nowy proces dziedziczy epizod rodzica, nowy wątek należy już do tego samego procesu.
+	if e.Type == fork && e.PID == e.TID {
+		parent := r.processes[processKey{e.ParentPID, e.ParentStart}]
+		if parent != nil && parent.container == p.container {
+			p.episode = parent.episode
+		}
 	}
 
 	switch e.Type {
