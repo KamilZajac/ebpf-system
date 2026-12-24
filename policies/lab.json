@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "window_seconds": 30,
+  "reorder_ms": 100,
+  "state_limit": 16384,
+  "queue_size": 4096,
+  "credential_path": "/data/credential",
+  "diagnostic_reader": "/usr/local/bin/python3",
+  "shell_paths": ["/bin/sh", "/bin/bash"],
+  "roles": {
+    "report": {
+      "allow_shell": false,
+      "allowed_destinations": [{"cidr": "172.30.80.20/32", "port": 8080}]
+    },
+    "diagnostic": {
+      "allow_shell": true,
+      "allowed_destinations": [{"cidr": "172.30.80.20/32", "port": 8080}]
+    }
+  }
+}
