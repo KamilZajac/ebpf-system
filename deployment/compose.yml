@@ -1,0 +1,71 @@
+name: ebpf-thesis
+
+x-workload: &workload
+  image: python:3.12-slim-bookworm
+  user: "1000:1000"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  command: [python3, /app/app.py, idle]
+  volumes:
+    - ../workload:/app:ro
+    - data:/data:ro
+  networks: [lab]
+  depends_on:
+    init:
+      condition: service_completed_successfully
+
+services:
+  # Przygotowuje pliki laboratorium. Token jest fikcyjny, a alias to jego druga nazwa.
+  init:
+    image: python:3.12-slim-bookworm
+    network_mode: none
+    volumes: [data:/data]
+    working_dir: /data
+    command:
+      - sh
+      - -ec
+      - |
+        printf FAKE-LAB-TOKEN > credential
+        printf 1,2,3 > input
+        printf FAKE-DENIED > denied
+        ln -f credential alias
+        chmod 444 credential input
+        chmod 000 denied
+
+  # Agent obserwuje kontenery z etykietą ebpf.thesis, a regułę dobiera według ebpf.role.
+  report:
+    <<: *workload
+    labels: {ebpf.thesis: "true", ebpf.role: report}
+  diagnostic:
+    <<: *workload
+    labels: {ebpf.thesis: "true", ebpf.role: diagnostic}
+  # Drugi kontener raportowy, potrzebny tylko w próbie z etapami w różnych instancjach.
+  report-peer:
+    <<: *workload
+    profiles: [research]
+    labels: {ebpf.thesis: "true", ebpf.role: report}
+
+  # Odbiorniki połączeń. Polityka dopuszcza tylko pierwszy z nich.
+  allowed:
+    <<: *workload
+    command: [python3, /app/app.py, serve]
+    networks:
+      lab: {ipv4_address: 172.30.80.20, ipv6_address: "fd00:eb9f::20"}
+  suspicious:
+    <<: *workload
+    command: [python3, /app/app.py, serve]
+    networks:
+      lab: {ipv4_address: 172.30.80.30, ipv6_address: "fd00:eb9f::30"}
+
+networks:
+  lab:
+    internal: true
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: 172.30.80.0/24
+        - subnet: "fd00:eb9f::/64"
+
+volumes:
+  data:
