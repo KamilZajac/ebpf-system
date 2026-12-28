@@ -1,0 +1,452 @@
+[
+  {
+    "block": 1,
+    "mode": "original",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182355-V4-attack-8822cc64",
+    "expected_r4": 1,
+    "detected": true,
+    "alerts": 4,
+    "r4": 1
+  },
+  {
+    "block": 1,
+    "mode": "drop-shell",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182355-V4-attack-8822cc64",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 1,
+    "mode": "drop-open",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182355-V4-attack-8822cc64",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 1,
+    "mode": "drop-connect",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182355-V4-attack-8822cc64",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 1,
+    "mode": "drop-fork",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182355-V4-attack-8822cc64",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 1,
+    "mode": "duplicates",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182355-V4-attack-8822cc64",
+    "expected_r4": 1,
+    "detected": true,
+    "alerts": 4,
+    "r4": 1
+  },
+  {
+    "block": 1,
+    "mode": "late-open",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182355-V4-attack-8822cc64",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 1,
+    "mode": "marked-loss",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182355-V4-attack-8822cc64",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 1,
+    "mode": "new-epoch",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182355-V4-attack-8822cc64",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 1,
+    "mode": "no-context",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182355-V4-attack-8822cc64",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 2,
+    "mode": "original",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182448-V4-attack-a3edc9cf",
+    "expected_r4": 1,
+    "detected": true,
+    "alerts": 4,
+    "r4": 1
+  },
+  {
+    "block": 2,
+    "mode": "drop-shell",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182448-V4-attack-a3edc9cf",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 2,
+    "mode": "drop-open",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182448-V4-attack-a3edc9cf",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 2,
+    "mode": "drop-connect",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182448-V4-attack-a3edc9cf",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 2,
+    "mode": "drop-fork",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182448-V4-attack-a3edc9cf",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 2,
+    "mode": "duplicates",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182448-V4-attack-a3edc9cf",
+    "expected_r4": 1,
+    "detected": true,
+    "alerts": 4,
+    "r4": 1
+  },
+  {
+    "block": 2,
+    "mode": "late-open",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182448-V4-attack-a3edc9cf",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 2,
+    "mode": "marked-loss",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182448-V4-attack-a3edc9cf",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 2,
+    "mode": "new-epoch",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182448-V4-attack-a3edc9cf",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 2,
+    "mode": "no-context",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182448-V4-attack-a3edc9cf",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 3,
+    "mode": "original",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182546-V4-attack-b1a70ca9",
+    "expected_r4": 1,
+    "detected": true,
+    "alerts": 4,
+    "r4": 1
+  },
+  {
+    "block": 3,
+    "mode": "drop-shell",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182546-V4-attack-b1a70ca9",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 3,
+    "mode": "drop-open",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182546-V4-attack-b1a70ca9",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 3,
+    "mode": "drop-connect",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182546-V4-attack-b1a70ca9",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 3,
+    "mode": "drop-fork",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182546-V4-attack-b1a70ca9",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 3,
+    "mode": "duplicates",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182546-V4-attack-b1a70ca9",
+    "expected_r4": 1,
+    "detected": true,
+    "alerts": 4,
+    "r4": 1
+  },
+  {
+    "block": 3,
+    "mode": "late-open",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182546-V4-attack-b1a70ca9",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 3,
+    "mode": "marked-loss",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182546-V4-attack-b1a70ca9",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 3,
+    "mode": "new-epoch",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182546-V4-attack-b1a70ca9",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 3,
+    "mode": "no-context",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182546-V4-attack-b1a70ca9",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 4,
+    "mode": "original",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182708-V4-attack-487b3165",
+    "expected_r4": 1,
+    "detected": true,
+    "alerts": 4,
+    "r4": 1
+  },
+  {
+    "block": 4,
+    "mode": "drop-shell",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182708-V4-attack-487b3165",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 4,
+    "mode": "drop-open",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182708-V4-attack-487b3165",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 4,
+    "mode": "drop-connect",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182708-V4-attack-487b3165",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 4,
+    "mode": "drop-fork",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182708-V4-attack-487b3165",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 4,
+    "mode": "duplicates",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182708-V4-attack-487b3165",
+    "expected_r4": 1,
+    "detected": true,
+    "alerts": 4,
+    "r4": 1
+  },
+  {
+    "block": 4,
+    "mode": "late-open",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182708-V4-attack-487b3165",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 4,
+    "mode": "marked-loss",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182708-V4-attack-487b3165",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 4,
+    "mode": "new-epoch",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182708-V4-attack-487b3165",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 4,
+    "mode": "no-context",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182708-V4-attack-487b3165",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 5,
+    "mode": "original",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182946-V4-attack-4a88a5bb",
+    "expected_r4": 1,
+    "detected": true,
+    "alerts": 4,
+    "r4": 1
+  },
+  {
+    "block": 5,
+    "mode": "drop-shell",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182946-V4-attack-4a88a5bb",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 5,
+    "mode": "drop-open",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182946-V4-attack-4a88a5bb",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 5,
+    "mode": "drop-connect",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182946-V4-attack-4a88a5bb",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  },
+  {
+    "block": 5,
+    "mode": "drop-fork",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182946-V4-attack-4a88a5bb",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 5,
+    "mode": "duplicates",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182946-V4-attack-4a88a5bb",
+    "expected_r4": 1,
+    "detected": true,
+    "alerts": 4,
+    "r4": 1
+  },
+  {
+    "block": 5,
+    "mode": "late-open",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182946-V4-attack-4a88a5bb",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 5,
+    "mode": "marked-loss",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182946-V4-attack-4a88a5bb",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 5,
+    "mode": "new-epoch",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182946-V4-attack-4a88a5bb",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 3,
+    "r4": 0
+  },
+  {
+    "block": 5,
+    "mode": "no-context",
+    "folder": "/opt/ebpf-thesis/runs/20261121T182946-V4-attack-4a88a5bb",
+    "expected_r4": 0,
+    "detected": false,
+    "alerts": 2,
+    "r4": 0
+  }
+]

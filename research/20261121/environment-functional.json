@@ -1,0 +1,302 @@
+{
+  "recorded_utc": "2026-11-21T18:22:46Z",
+  "uname": {
+    "system": "Linux",
+    "node": "ubuntu-4gb-fsn1-1",
+    "release": "7.0.0-30-generic",
+    "version": "#30-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul 31 18:22:54 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "cpus": {
+    "lscpu": [
+      {
+        "field": "Architecture:",
+        "data": "x86_64"
+      },
+      {
+        "field": "CPU op-mode(s):",
+        "data": "32-bit, 64-bit"
+      },
+      {
+        "field": "Address sizes:",
+        "data": "40 bits physical, 48 bits virtual"
+      },
+      {
+        "field": "Byte Order:",
+        "data": "Little Endian"
+      },
+      {
+        "field": "CPU(s):",
+        "data": "2"
+      },
+      {
+        "field": "On-line CPU(s) list:",
+        "data": "0,1"
+      },
+      {
+        "field": "Vendor ID:",
+        "data": "GenuineIntel"
+      },
+      {
+        "field": "Model name:",
+        "data": "Intel Xeon Processor (Skylake, IBRS, no TSX)"
+      },
+      {
+        "field": "CPU family:",
+        "data": "6"
+      },
+      {
+        "field": "Model:",
+        "data": "85"
+      },
+      {
+        "field": "Thread(s) per core:",
+        "data": "1"
+      },
+      {
+        "field": "Core(s) per socket:",
+        "data": "2"
+      },
+      {
+        "field": "Socket(s):",
+        "data": "1"
+      },
+      {
+        "field": "Stepping:",
+        "data": "4"
+      },
+      {
+        "field": "BogoMIPS:",
+        "data": "4199.99"
+      },
+      {
+        "field": "Flags:",
+        "data": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx pdpe1gb rdtscp lm rep_good nopl xtopology cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat pku ospke md_clear"
+      },
+      {
+        "field": "Hypervisor vendor:",
+        "data": "KVM"
+      },
+      {
+        "field": "Virtualization type:",
+        "data": "full"
+      },
+      {
+        "field": "L1d cache:",
+        "data": "64 KiB (2 instances)"
+      },
+      {
+        "field": "L1i cache:",
+        "data": "64 KiB (2 instances)"
+      },
+      {
+        "field": "L2 cache:",
+        "data": "8 MiB (2 instances)"
+      },
+      {
+        "field": "L3 cache:",
+        "data": "16 MiB (1 instance)"
+      },
+      {
+        "field": "NUMA node(s):",
+        "data": "1"
+      },
+      {
+        "field": "NUMA node0 CPU(s):",
+        "data": "0,1"
+      },
+      {
+        "field": "Vulnerability Gather data sampling:",
+        "data": "Unknown: Dependent on hypervisor status"
+      },
+      {
+        "field": "Vulnerability Ghostwrite:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Indirect target selection:",
+        "data": "Mitigation; Aligned branch/return thunks"
+      },
+      {
+        "field": "Vulnerability Itlb multihit:",
+        "data": "KVM: Mitigation: VMX unsupported"
+      },
+      {
+        "field": "Vulnerability L1tf:",
+        "data": "Mitigation; PTE Inversion"
+      },
+      {
+        "field": "Vulnerability Mds:",
+        "data": "Mitigation; Clear CPU buffers; SMT Host state unknown"
+      },
+      {
+        "field": "Vulnerability Meltdown:",
+        "data": "Mitigation; PTI"
+      },
+      {
+        "field": "Vulnerability Mmio stale data:",
+        "data": "Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown"
+      },
+      {
+        "field": "Vulnerability Old microcode:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Reg file data sampling:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Retbleed:",
+        "data": "Mitigation; IBRS"
+      },
+      {
+        "field": "Vulnerability Spec rstack overflow:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Spec store bypass:",
+        "data": "Mitigation; Speculative Store Bypass disabled via prctl"
+      },
+      {
+        "field": "Vulnerability Spectre v1:",
+        "data": "Mitigation; usercopy/swapgs barriers and __user pointer sanitization"
+      },
+      {
+        "field": "Vulnerability Spectre v2:",
+        "data": "Mitigation; IBRS; IBPB conditional; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI SW loop, KVM SW loop"
+      },
+      {
+        "field": "Vulnerability Srbds:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Tsa:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Tsx async abort:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Vmscape:",
+        "data": "Not affected"
+      }
+    ]
+  },
+  "meminfo": "MemTotal:        3906280 kB\nMemFree:          294548 kB\nMemAvailable:    1623320 kB\nBuffers:           77972 kB\nCached:          1185308 kB\nSwapCached:            0 kB\nActive:           595720 kB\nInactive:        2403168 kB\nActive(anon):     433548 kB\nInactive(anon):  1304520 kB\nActive(file):     162172 kB\nInactive(file):  1098648 kB\nUnevictable:       13044 kB\nMlocked:            9044 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              4032 kB\nWriteback:             0 kB\nAnonPages:       1748788 kB\nMapped:           327232 kB\nShmem:              5816 kB\nKReclaimable:     360876 kB\nSlab:             476976 kB\nSReclaimable:     360876 kB\nSUnreclaim:       116100 kB\nKernelStack:       10384 kB\nPageTables:        21092 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     1953140 kB\nCommitted_AS:    5291740 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       22952 kB\nVmallocChunk:          0 kB\nPercpu:             1528 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:     26624 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:           91076 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      192368 kB\nDirectMap2M:     3903488 kB\nDirectMap1G:           0 kB\n",
+  "hashes": {
+    "agent/rules_test.go": "c60dbe071b45f5a0559447f9bb2cffe4f3c55d6dc53e8fd75a2403f3a24fe3c3",
+    "agent/kernel_test.go": "b3be5cef023417f4a6a12c28b36e668b00e00c94342794f71f0c37cf668fe954",
+    "agent/io.go": "78898d698a538e6de6e76cc1e5efc2c031d49cfe1e85796994716d471098cd14",
+    "agent/context_linux.go": "2155ab438cd5f41a856ce2b92a6f8a22171826edb5d8a357bbbb12e38c6e583a",
+    "agent/rules.go": "00b06f3ed2f118424baa84cfc199a902d8f8e91b62b850c4515b14f7eb999344",
+    "agent/model.go": "4b3c26e20aef66cb1abeca21b3e6c57d557547cc5f77e8c944fa2f27bfd521bc",
+    "agent/main.go": "cc3d1166a76ab76d44ed2b16d1a8725a99be2c4ec0ee556bd02e0805eb6adb09",
+    "bpf/sensor.c": "5aa06aa7e8fc84890f7a985f707d1675ca60609e03918dabf1ed1801caad936b",
+    "analysis/summary.py": "795f2c8a539095bdd9ba726a8d459899f780af62eac9e0178d2959b871311d56",
+    "analysis/research.py": "dc587a8dbee292a3c6decadd644448e5babc088172f95efcb5657f7668db4d75",
+    "analysis/run.py": "b27a7eeec5a8f0d5c809b6835f938d3e6a2234f4d2679a53cab00911ab50eb17",
+    "analysis/delivery.py": "c0c3405e44ea3daf0f2c6af64d71f64ca0a45bc3b9e60d569d3486e6caf28670",
+    "workload/app.py": "63c27751cc9b6763dc36605e34323a2f2c6c6a6dfad0eb55c9c31aac24b57c0a",
+    "policies/lab.json": "b16ed7d558909ab652933709be68e76ae5ba2190a8e976b4c2da4016401ec5b6",
+    "go.mod": "3d7c6601c06c8115fe8981cacb1d579ab1305ab2c93e14b088b08ef71c3bc0e5",
+    "go.sum": "9fa266380e75ebc92c70ea9b6912b9b7db5012e983242f927301d5d257e1f371",
+    "build/observer": "adb495a6ef45490956b15bb39bfd557bd95a99e3863674228e26999bccc3ccf8",
+    "build/sensor.o": "b0190a4df12e461feeb0c30d3bfa683441e4b947b5cd23fe8ea0a72501c91ce5",
+    "deployment/compose.yml": "b2881702b8c04054dfed0b76e583aa7931e2f99e3602153b20a503f4b7d21e9c",
+    "research/20261121/PROTOCOL.md": "512fef51e1c2109f197fd17af133287b683402593416d3eb257d7b619309566f"
+  },
+  "containers": [
+    {
+      "name": "/ebpf-thesis-report-peer-1",
+      "id": "539e053eb7b4a327afc61ec6a4a74664b5e26c7ec0db99f922b1af6b3ba8d417",
+      "image": "python:3.12-slim-bookworm",
+      "image_id": "sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df",
+      "memory_limit": 0,
+      "cpu_quota": 0,
+      "cpu_period": 0,
+      "restart_count": 0
+    },
+    {
+      "name": "/ebpf-thesis-wazuh-wazuh.manager-1",
+      "id": "18cefd2b4fb5ccd959d69be080428a3fa311a1748b2c08771e66e90c29391ef0",
+      "image": "wazuh/wazuh-manager:4.14.10",
+      "image_id": "sha256:eabfa7ee4e63acb51c2130fa0583e30f843d030b091cf45a4fbd93d78fa21517",
+      "memory_limit": 1073741824,
+      "cpu_quota": 0,
+      "cpu_period": 0,
+      "restart_count": 0
+    },
+    {
+      "name": "/ebpf-thesis-wazuh-wazuh.dashboard-1",
+      "id": "1551736aeab1182b5d6362bcd3cb6f3b02d27196734b31af498cff35cbdd03fd",
+      "image": "wazuh/wazuh-dashboard:4.14.10",
+      "image_id": "sha256:4d48be7210a291c00a2bd148cbd8bd61a25876e947b81790fd03f7d2aabda95a",
+      "memory_limit": 536870912,
+      "cpu_quota": 0,
+      "cpu_period": 0,
+      "restart_count": 0
+    },
+    {
+      "name": "/ebpf-thesis-wazuh-ebpf.reader-1",
+      "id": "3242a6aef71ea3432814a21daf89e1a8af19e91bc5c19d721126aca57b724104",
+      "image": "wazuh/wazuh-agent:4.14.10",
+      "image_id": "sha256:ac8a7d3fde4bdc713cc5ff82ead1cfbf9f91e91d7e5ce5e1a4b8256fc292a466",
+      "memory_limit": 201326592,
+      "cpu_quota": 0,
+      "cpu_period": 0,
+      "restart_count": 0
+    },
+    {
+      "name": "/ebpf-thesis-wazuh-wazuh.indexer-1",
+      "id": "e7565b1c23ee7808993dea34945225fc24611c547d3f5e187377a88f4d669f1f",
+      "image": "wazuh/wazuh-indexer:4.14.10",
+      "image_id": "sha256:1d2aeadb9de88c6d17ce12030606425deca5a210cdf5c87008843da38eb629ea",
+      "memory_limit": 1342177280,
+      "cpu_quota": 0,
+      "cpu_period": 0,
+      "restart_count": 0
+    },
+    {
+      "name": "/ebpf-thesis-suspicious-1",
+      "id": "2ed2b38b6ccd8edfb5dbf3d44ba29abf08927131c4c5e9d4f22245038f985bab",
+      "image": "python:3.12-slim-bookworm",
+      "image_id": "sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df",
+      "memory_limit": 0,
+      "cpu_quota": 0,
+      "cpu_period": 0,
+      "restart_count": 0
+    },
+    {
+      "name": "/ebpf-thesis-allowed-1",
+      "id": "2de01b331077026c857d0c2f408d8a3d3ba27a7a8459fdab69525d9a9bf9c2c9",
+      "image": "python:3.12-slim-bookworm",
+      "image_id": "sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df",
+      "memory_limit": 0,
+      "cpu_quota": 0,
+      "cpu_period": 0,
+      "restart_count": 0
+    },
+    {
+      "name": "/ebpf-thesis-diagnostic-1",
+      "id": "e99e38afff54e81faea1581f88201c6ce54c9cd0713ead9347c6a03af2eda304",
+      "image": "python:3.12-slim-bookworm",
+      "image_id": "sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df",
+      "memory_limit": 0,
+      "cpu_quota": 0,
+      "cpu_period": 0,
+      "restart_count": 0
+    },
+    {
+      "name": "/ebpf-thesis-report-1",
+      "id": "7b19003d06efb092cc03f46f27831fb710f417a0e4c9345d1aec99e006d2de62",
+      "image": "python:3.12-slim-bookworm",
+      "image_id": "sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df",
+      "memory_limit": 0,
+      "cpu_quota": 0,
+      "cpu_period": 0,
+      "restart_count": 0
+    }
+  ]
+}

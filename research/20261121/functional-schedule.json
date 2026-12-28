@@ -1,0 +1,572 @@
+[
+  {
+    "block": 1,
+    "case": "direct",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "openat2",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "denied",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "alias",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "diagnostic-shell",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "nonblock",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "thread-exec",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "udp",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "repeat-connect",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "attack-direct",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "threads",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "expired",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "attack",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "diagnostic",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "cross-container",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "unrelated",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "normal",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "ipv6",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 1,
+    "case": "wrong-order",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "threads",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "alias",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "attack-direct",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "normal",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "direct",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "diagnostic",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "wrong-order",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "diagnostic-shell",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "repeat-connect",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "ipv6",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "udp",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "thread-exec",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "attack",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "nonblock",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "denied",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "openat2",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "expired",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "unrelated",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 2,
+    "case": "cross-container",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "udp",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "diagnostic-shell",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "attack",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "thread-exec",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "cross-container",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "denied",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "threads",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "normal",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "ipv6",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "alias",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "unrelated",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "repeat-connect",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "diagnostic",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "expired",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "openat2",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "nonblock",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "attack-direct",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "direct",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 3,
+    "case": "wrong-order",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "attack",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "diagnostic",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "alias",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "repeat-connect",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "openat2",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "ipv6",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "expired",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "cross-container",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "diagnostic-shell",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "nonblock",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "direct",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "normal",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "unrelated",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "denied",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "threads",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "udp",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "thread-exec",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "attack-direct",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 4,
+    "case": "wrong-order",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "thread-exec",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "udp",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "nonblock",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "ipv6",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "unrelated",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "diagnostic",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "normal",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "attack-direct",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "denied",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "expired",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "wrong-order",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "repeat-connect",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "attack",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "direct",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "alias",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "diagnostic-shell",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "threads",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "openat2",
+    "variant": "V4",
+    "operations": 10
+  },
+  {
+    "block": 5,
+    "case": "cross-container",
+    "variant": "V4",
+    "operations": 10
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "checked_utc": "2026-11-21T19:20:45Z",
+  "originally_missing": [
+    "WQBLUXAOZ7U5FIPIZ3O7RK7RKZ/health/88315908864523",
+    "X3M5GPCS6PJKULDBXNQDCVBPMZ/health/88772119126675",
+    "X3M5GPCS6PJKULDBXNQDCVBPMZ/health/88773119300111"
+  ],
+  "index_found": [],
+  "manager_archive_found": [],
+  "local_details": [
+    {
+      "event_id": "WQBLUXAOZ7U5FIPIZ3O7RK7RKZ/health/88315908864523",
+      "row": 1,
+      "seconds_from_first": 0.0,
+      "observed_at": "2026-11-21T19:10:36.997387066Z",
+      "contexts": 3
+    },
+    {
+      "event_id": "X3M5GPCS6PJKULDBXNQDCVBPMZ/health/88772119126675",
+      "row": 1,
+      "seconds_from_first": 0.0,
+      "observed_at": "2026-11-21T19:18:13.207640496Z",
+      "contexts": 3
+    },
+    {
+      "event_id": "X3M5GPCS6PJKULDBXNQDCVBPMZ/health/88773119300111",
+      "row": 2,
+      "seconds_from_first": 1.000173436,
+      "observed_at": "2026-11-21T19:18:14.207798609Z",
+      "contexts": 3
+    }
+  ]
+}
