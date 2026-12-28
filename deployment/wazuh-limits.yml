@@ -1,0 +1,12 @@
+# Limity pamięci dla serwera z 4 GB RAM, takie jak podczas badań.
+services:
+  wazuh.manager:
+    mem_limit: 1024m
+  wazuh.indexer:
+    mem_limit: 1280m
+    environment:
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+  wazuh.dashboard:
+    mem_limit: 512m
+  ebpf.reader:
+    mem_limit: 192m

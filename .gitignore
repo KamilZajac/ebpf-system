@@ -1,6 +1,5 @@
 build/
 runs/
-current-run
 bpf/vmlinux.h
 deployment/wazuh-docker/
 __pycache__/

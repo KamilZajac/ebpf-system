@@ -1,0 +1,19 @@
+[Unit]
+Description=eBPF anomaly detection agent (thesis laboratory)
+Requires=docker.service
+After=docker.service
+# Po trzech nieudanych startach w ciągu minuty systemd przestaje próbować.
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+WorkingDirectory=/opt/ebpf-thesis
+ExecStartPre=/usr/bin/docker compose -f deployment/compose.yml up -d
+ExecStart=/opt/ebpf-thesis/build/observer
+Restart=on-failure
+RestartSec=5
+# Wyniki prób może czytać tylko root.
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
