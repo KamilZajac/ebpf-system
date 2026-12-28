@@ -6,6 +6,8 @@ Serwer musi mieć architekturę x86_64, cgroup v2, plik `/sys/kernel/btf/vmlinux
 
 ## Instalacja
 
+Przed instalacją warto sprawdzić wersję jądra poleceniem `uname -r`. Wersja 7.0.0-44 z Ubuntu gubi część zdarzeń, co opisuje [TESTING.md](../TESTING.md).
+
 Projekt powinien znaleźć się w `/opt/ebpf-thesis`, bo tę ścieżkę zawiera plik usługi.
 
 ```bash
@@ -30,6 +32,8 @@ systemctl stop ebpf-thesis        # przed próbami z analysis/run.py
 ```
 
 Każde uruchomienie zapisuje wyniki w nowym katalogu `runs/`. Stare wyniki nie są usuwane, a stan kolektora jest zapisywany co sekundę także bez ruchu, więc trzeba pilnować miejsca na dysku.
+
+Po restarcie całego serwera kontenery i agent uruchamiają się prawie jednocześnie. Agent może wtedy zgłosić stratę zdarzeń, a jej licznik nie zeruje się do końca jego pracy. Przed pokazem lub badaniem najlepiej zrestartować samą usługę.
 
 Przykładowy atak, po którym w dzienniku powinny pojawić się R1, R2, R3 i R4:
 

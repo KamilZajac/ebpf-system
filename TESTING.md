@@ -34,6 +34,10 @@ Obecną wersją agenta odtworzono wszystkie 187 zapisów z badań, w których dz
 
 Zgodne są też tabele obliczone skryptami z `analysis/` i 50 odtworzeń na uszkodzonych danych.
 
+## Sprawdzenie na serwerze
+
+28 grudnia obecną wersję uruchomiono na serwerze z prawdziwymi kontenerami i Wazuh. Wykonano 12 pełnych sekwencji, a w Wazuh pojawiło się 12 alertów R4. Zwykła praca i odczyt w roli `diagnostic` nie dały alertów. W scenariuszu `unrelated` wariant V3 błędnie zgłosił R4, a V4 nie.
+
 ## Sprawdzone jądra
 
 | Jądro | Zakres |
@@ -41,5 +45,9 @@ Zgodne są też tabele obliczone skryptami z `analysis/` i 50 odtworzeń na uszk
 | Ubuntu 7.0.0-30 | pełne badania z 21 listopada, wersja sprzed uporządkowania kodu |
 | Debian 6.1.0-58 | `TestKernel`, wersja z 10 grudnia |
 | Ubuntu 6.8.0-163 | `TestKernel` i scenariusze generatora, obecna wersja, maszyna wirtualna bez Dockera |
+| Ubuntu 7.0.0-30, 7.0.0-48 i 7.0.0-56 | `TestKernel`, obecna wersja, maszyna wirtualna |
+| **Ubuntu 7.0.0-44** | **nie używać:** na części procesorów sensor nie widzi `openat` i `openat2` |
+
+Błąd w wersji 7.0.0-44 występuje także w świeżo uruchomionej maszynie wirtualnej, więc restart nie pomaga. Trzeba zmienić jądro. Agent zgłasza wtedy straty w liczniku `unmatched_exit`.
 
 Sama wersja jądra nie wystarcza. Jeśli jednej z 11 sond nie da się podłączyć, agent kończy działanie z błędem, zamiast pracować z niepełnym obrazem.
