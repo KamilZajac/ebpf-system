@@ -3,5 +3,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends clang llvm libb
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
-ENV CGO_ENABLED=0
+# Repozytorium należy do użytkownika hosta, więc git odmawia dostępu rootowi z kontenera.
+ENV CGO_ENABLED=0 GOFLAGS=-buildvcs=false
 CMD ["make", "check"]
