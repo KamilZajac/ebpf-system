@@ -1,0 +1,46 @@
+<!-- Decyzje podejmuje agent Go. Te reguły tylko nadają jego alertom poziom ważności. -->
+<group name="ebpf_thesis,">
+  <!-- Poziom 0: rekord zostaje rozpoznany, ale sam nie tworzy alertu. -->
+  <rule id="100100" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="source">^ebpf-thesis$</field>
+    <description>eBPF laboratory record</description>
+  </rule>
+
+  <rule id="100101" level="6">
+    <if_sid>100100</if_sid>
+    <field name="rule_id">^R1$</field>
+    <description>eBPF: unexpected shell ($(role))</description>
+    <group>execution,</group>
+  </rule>
+
+  <rule id="100102" level="7">
+    <if_sid>100100</if_sid>
+    <field name="rule_id">^R2$</field>
+    <description>eBPF: protected resource access ($(match_basis))</description>
+    <group>credential_access,</group>
+  </rule>
+
+  <rule id="100103" level="7">
+    <if_sid>100100</if_sid>
+    <field name="rule_id">^R3$</field>
+    <description>eBPF: disallowed TCP destination</description>
+    <group>network,</group>
+  </rule>
+
+  <rule id="100104" level="12">
+    <if_sid>100100</if_sid>
+    <field name="rule_id">^R4$</field>
+    <description>eBPF: shell, protected file, connection ($(episode_id))</description>
+    <group>suspicious_sequence,</group>
+  </rule>
+
+  <!-- Kolektor zgłosił straty, więc brak alertów przestaje być wiarygodny. -->
+  <rule id="100105" level="5">
+    <if_sid>100100</if_sid>
+    <field name="kind">^health$</field>
+    <field name="loss_epoch" type="pcre2">^[1-9]</field>
+    <description>eBPF: incomplete observation; inspect collector health</description>
+    <group>collector_health,</group>
+  </rule>
+</group>
