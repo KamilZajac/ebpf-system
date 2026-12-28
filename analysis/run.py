@@ -48,13 +48,16 @@ POSITIVE = {"attack-direct", "attack", "repeat-connect", "openat2", "alias", "ip
 REPEATED = {"normal", "normal-parallel", "flood"}
 
 
-def run(case, variant, operations):
+def run(case, variant, operations, prepare=None):
+    """Zwraca katalog z wynikami. Funkcja prepare(folder) może przygotować próbę przed pomiarem."""
     name = time.strftime("%Y%m%dT%H%M%S", time.gmtime()) + f"-{variant}-{case}-{uuid.uuid4().hex[:8]}"
     folder = ROOT / "runs" / name
     folder.mkdir(parents=True, mode=0o700)
     since = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     with denied_credential() if case == "denied" else contextlib.nullcontext():
         with collector(folder, variant) as pid:
+            if prepare:
+                prepare(folder)
             measure(folder, case, variant, operations, pid)
     with (folder / "receiver.jsonl").open("w") as receiver:
         subprocess.run([*COMPOSE, "logs", "--no-log-prefix", "--since", since, "allowed", "suspicious"],
@@ -110,7 +113,10 @@ def measure(folder, case, variant, operations, pid):
     with Sampler(pid, groups, folder / "resources.csv"):
         before = snapshot(pid, groups)
         started = time.monotonic_ns()
-        execute(folder, case, operations)
+        for service, *command in CASES[case]:
+            if case in REPEATED:
+                command.append(str(operations))
+            execute(folder, service, command, case=case)
         finished = time.monotonic_ns()
         after = snapshot(pid, groups)
     write_json(folder / "resource-endpoints.json", dict(before=before, after=after))
@@ -120,16 +126,12 @@ def measure(folder, case, variant, operations, pid):
         kernel=platform.release(), architecture=platform.machine(), containers=containers()))
 
 
-def execute(folder, case, operations):
-    """Wykonuje kroki próby i zapisuje dziennik generatora, niezależny od sensora."""
-    with (folder / "ground-truth.jsonl").open("w") as truth:
-        for service, *command in CASES[case]:
-            if case in REPEATED:
-                command.append(str(operations))
-            result = subprocess.run([*COMPOSE, "exec", "-T", service, *command],
-                                    check=True, stdout=subprocess.PIPE, text=True)
-            for line in result.stdout.splitlines():
-                truth.write(json.dumps(json.loads(line) | dict(service=service, case=case)) + "\n")
+def execute(folder, service, command, **labels):
+    """Wykonuje polecenie w kontenerze i dopisuje wynik do dziennika generatora, niezależnego od sensora."""
+    result = subprocess.run([*COMPOSE, "exec", "-T", service, *command], check=True, stdout=subprocess.PIPE, text=True)
+    with (folder / "ground-truth.jsonl").open("a") as truth:
+        for line in result.stdout.splitlines():
+            truth.write(json.dumps(json.loads(line) | dict(service=service, **labels)) + "\n")
 
 
 def containers():
