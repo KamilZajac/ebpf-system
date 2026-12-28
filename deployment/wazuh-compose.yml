@@ -20,6 +20,7 @@ services:
   # Czytnik wysyła do managera pliki JSONL zapisane przez agenta Go.
   ebpf.reader:
     image: wazuh/wazuh-agent:4.14.10
+    restart: always
     depends_on: [wazuh.manager]
     volumes:
       - ../../wazuh-agent.conf:/wazuh-config-mount/etc/ossec.conf:ro
