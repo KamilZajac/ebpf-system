@@ -48,10 +48,12 @@ func collect(p Policy, variant, object, dir string) (err error) {
 		return err
 	}
 	defer s.close()
-	if err := s.setTargets(nil, contexts); err != nil {
+	// Kontenery wskazujemy dopiero po podłączeniu sond. Inaczej sonda wyjścia mogłaby zobaczyć
+	// wywołanie, którego wejścia nikt jeszcze nie obserwował, i zgłosić fałszywą stratę.
+	if err := s.attach(); err != nil {
 		return err
 	}
-	if err := s.attach(); err != nil {
+	if err := s.setTargets(nil, contexts); err != nil {
 		return err
 	}
 
